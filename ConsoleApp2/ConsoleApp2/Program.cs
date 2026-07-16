@@ -16,7 +16,7 @@ public class Program
     static void Main(string[] args)
     {
         Solution solution = new Solution();
-        string input = "({[])";
+        string input = Console.ReadLine();
         bool isValid = solution.IsValid(input);
         Console.WriteLine($"Is the string \"{input}\" valid? {isValid}");
     }
