@@ -1,32 +1,23 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using System;
 
-namespace ConsoleApp3
-{
-    public class WaitForCoolerDay
-    
-    {
-        static void Main(string[] args)
-        {
-            int[] temp = { 30, 31, 29, 32, 28, 27, 30, 25 };
-            int[] result;
-            int count = 1;
-            int maximum = temp[0];
-            for (int i = 1; i < temp.Length; i++)
-            {
-                for (int j = i + 1; j < temp.Length; i++)
-                {
-                    if (temp[i] < maximum)
-                    {
+class Program 
+   {
+   static void Main (string[] args) {
+      int[] temperatures = { 30, 31, 29, 32, 28, 27, 30, 25 };
 
-                        Console.WriteLine("Indices" + i + j);
-                        return;
-                    }
+      for (int i = 0; i < temperatures.Length; i++) {
+         bool found = false;
 
-                }
-
-
+         for (int j = i + 1; j < temperatures.Length; j++) {
+            if (temperatures[j] < temperatures[i]) {
+               Console.WriteLine (j - i);
+               found = true;
+               break;
             }
-
-        }
-    }
+         }
+         if (found == false) {
+            Console.WriteLine (0);
+         }
+      }
+   }
 }
